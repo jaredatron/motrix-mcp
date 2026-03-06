@@ -3,7 +3,7 @@ const rpcSecret = process.env.MOTRIX_RPC_SECRET || ''
 
 let requestId = 0
 
-async function call(method: string, params: unknown[] = []): Promise<unknown> {
+async function call<T>(method: string, params: unknown[] = []): Promise<T> {
   const secret = rpcSecret ? `token:${rpcSecret}` : undefined
   const fullParams = secret ? [secret, ...params] : params
 
@@ -24,30 +24,30 @@ async function call(method: string, params: unknown[] = []): Promise<unknown> {
     throw new Error(`Motrix RPC error ${json.error.code}: ${json.error.message}`)
   }
 
-  return json.result
+  return json.result as T;
 }
 
 export const motrixClient = {
   addUri(uris: string[], options: Record<string, string> = {}) {
-    return call('aria2.addUri', [uris, options]) as Promise<string>
+    return call<string>('aria2.addUri', [uris, options])
   },
   remove(gid: string) {
-    return call('aria2.remove', [gid]) as Promise<string>
+    return call<string>('aria2.remove', [gid])
   },
   forceRemove(gid: string) {
-    return call('aria2.forceRemove', [gid]) as Promise<string>
+    return call<string>('aria2.forceRemove', [gid])
   },
   pause(gid: string) {
-    return call('aria2.pause', [gid]) as Promise<string>
+    return call<string>('aria2.pause', [gid])
   },
   pauseAll() {
-    return call('aria2.pauseAll') as Promise<string>
+    return call<string>('aria2.pauseAll')
   },
   unpause(gid: string) {
-    return call('aria2.unpause', [gid]) as Promise<string>
+    return call<string>('aria2.unpause', [gid])
   },
   unpauseAll() {
-    return call('aria2.unpauseAll') as Promise<string>
+    return call<string>('aria2.unpauseAll')
   },
   tellStatus(gid: string, keys?: string[]) {
     const params: unknown[] = [gid]
