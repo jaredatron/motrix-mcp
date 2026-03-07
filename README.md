@@ -1,6 +1,6 @@
 # Motrix MCP Server
 
-This repo is private and should not be used by anyone!
+This a personal project and should probably not be used by anyone else.
 
 ## Goal
 
